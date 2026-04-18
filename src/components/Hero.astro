@@ -3,10 +3,28 @@
     <source src="/hero.mp4" type="video/mp4" />
   </video>
 
-  <div class="absolute inset-0 bg-gradient-to-t from-primary via-primary/40 to-transparent"></div>
-  <div class="absolute inset-0 bg-gradient-to-r from-primary/60 to-transparent"></div>
+  <!-- Overlays -->
+  <div class="absolute inset-0 bg-gradient-to-t from-primary via-primary/50 to-primary/20"></div>
+  <div class="absolute inset-0 bg-gradient-to-r from-primary/70 to-transparent"></div>
 
+  <!-- Crosshair decorative lines -->
+  <div class="crosshair-h top-[35%] hidden lg:block"></div>
+  <div class="crosshair-v left-[70%] hidden lg:block"></div>
+
+  <!-- 3D Shapes -->
+  <div class="shape-cube lg hidden md:block" style="top: 18%; right: 12%;">
+    <div class="face"></div><div class="face"></div><div class="face"></div>
+    <div class="face"></div><div class="face"></div><div class="face"></div>
+  </div>
+  <div class="shape-plane hidden md:block" style="bottom: 28%; left: 5%;"></div>
+  <div class="shape-ring hidden lg:block" style="top: 15%; right: 30%; opacity: 0.4;"></div>
+
+  <!-- Section Number -->
+  <span class="section-number absolute top-28 right-8 lg:right-16 z-10">01 / 08</span>
+
+  <!-- Content -->
   <div class="relative z-10 w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 pb-16 lg:pb-20">
+    <!-- Meta line -->
     <div class="mb-8 lg:mb-10">
       <p class="reveal text-white/40 text-[11px] sm:text-xs tracking-[0.35em] uppercase font-mono flex items-center gap-4">
         <span class="w-8 h-px bg-accent inline-block"></span>
@@ -14,14 +32,16 @@
       </p>
     </div>
 
-    <div class="max-w-5xl">
-      <h1 class="font-serif text-[clamp(3rem,8vw,7.5rem)] leading-[0.95] tracking-tight text-white">
-        <span class="block reveal">Built here.</span>
-        <span class="block reveal" data-delay="1">Finished <em class="text-accent not-italic">to last.</em></span>
-        <span class="block reveal" data-delay="2">Lived in beautifully.</span>
+    <!-- Statement Headline -->
+    <div class="max-w-6xl">
+      <h1 class="heading-statement">
+        <span class="block reveal"><span class="thin">Built</span> here.</span>
+        <span class="block reveal" data-delay="1">Finished <span class="serif-accent">to last.</span></span>
+        <span class="block reveal" data-delay="2"><span class="outline-text">Lived in</span> beautifully.</span>
       </h1>
     </div>
 
+    <!-- Bottom Row -->
     <div class="mt-12 lg:mt-16 flex flex-col lg:flex-row lg:items-end justify-between gap-10">
       <p class="reveal max-w-md text-white/50 text-sm leading-relaxed" data-delay="3">
         Full-service renovations, decks, kitchens, and custom builds

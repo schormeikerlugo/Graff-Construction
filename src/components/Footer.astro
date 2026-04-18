@@ -9,28 +9,39 @@ const links = [
 ];
 ---
 
-<footer class="border-t border-white/5">
+<!-- Geo Divider -->
+<div class="geo-divider"></div>
+
+<footer class="relative overflow-hidden">
+  <span class="section-number absolute top-8 right-8 lg:right-16">08 / 08</span>
+
   <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 py-16 lg:py-20">
     <div class="grid lg:grid-cols-12 gap-12 mb-16">
       <!-- Brand -->
-      <div class="lg:col-span-4">
+      <div class="lg:col-span-5">
         <a href="#" class="flex items-center gap-2 mb-6">
-          <span class="font-serif text-2xl text-white tracking-tight italic">Graff</span>
+          <span class="font-serif text-3xl text-white tracking-tight italic">Graff</span>
           <span class="w-2 h-2 rounded-full bg-accent inline-block"></span>
           <span class="text-white/40 text-sm tracking-[0.15em] uppercase font-light">Construction</span>
         </a>
-        <p class="text-white/30 text-sm leading-relaxed max-w-sm">
+        <p class="text-white/30 text-sm leading-relaxed max-w-sm mb-6">
           Building your vision with 18+ years of quality craftsmanship across Edmonton and surrounding areas.
+        </p>
+        <p class="text-white/15 text-[11px] font-mono tracking-wider">
+          N 53°32' &middot; W 113°30' &middot; Alberta, Canada
         </p>
       </div>
 
       <!-- Links -->
-      <div class="lg:col-span-3 lg:col-start-6">
+      <div class="lg:col-span-3 lg:col-start-7">
         <p class="text-white/20 text-[11px] tracking-[0.2em] uppercase font-mono mb-5">Navigation</p>
         <ul class="space-y-3">
           {links.map((link) => (
             <li>
-              <a href={link.href} class="text-white/40 text-sm hover:text-accent transition-colors duration-300">{link.label}</a>
+              <a href={link.href} class="text-white/40 text-sm hover:text-accent transition-colors duration-300 flex items-center gap-2">
+                <span class="w-3 h-px bg-white/10 group-hover:bg-accent transition-colors"></span>
+                {link.label}
+              </a>
             </li>
           ))}
         </ul>
@@ -50,9 +61,10 @@ const links = [
     </div>
 
     <!-- Bottom -->
-    <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+    <div class="gradient-line mb-8"></div>
+    <div class="flex flex-col md:flex-row justify-between items-center gap-4">
       <p class="text-white/20 text-xs font-mono">&copy; {currentYear} Graff Construction Limited</p>
-      <p class="text-white/20 text-xs font-mono tracking-wider">Edmonton, Alberta, Canada</p>
+      <p class="text-white/15 text-xs font-mono tracking-wider">Transforming ideas into architectural reality.</p>
     </div>
   </div>
 </footer>

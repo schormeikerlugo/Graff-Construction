@@ -1,43 +1,41 @@
-# Astro Starter Kit: Minimal
+# Graff Construction
 
-```sh
-npm create astro@latest -- --template minimal
+Sitio web moderno y profesional diseñado para **Graff Construction**, orientado a resaltar los servicios de construcción, métodos de trabajo y detalles de contacto corporativos mediante una experiencia fluida, rápida y de alto impacto visual (en formato *Landing Page* / Portafolio).
+
+## 🚀 Tecnologías Usadas
+
+- **[Astro](https://astro.build/)**: Framework elegido para lograr un tiempo de carga ultra rápido, aprovechando su arquitectura basada en islas y generación de sitios orientada a contenido.
+- **[Tailwind CSS v4](https://tailwindcss.com/)**: Empleado (vía Vite) para la maquetación y la implementación de un sistema de diseño consistente, adaptativo y utilitario de forma directa en el código.
+- **CSS Avanzado**: Diseño meticuloso con soporte para efectos *glassmorphism*, animaciones sutiles, variables complejas y grillas personalizadas integrados para elevar la estética por encima del promedio.
+- **Vanilla JavaScript**: Usado de manera ligera e inteligente para la interactividad de la página y las animaciones ligadas al scroll (ej. rotación de tarjetas en la sección de procesos).
+- **Vite**: Empaquetador extremadamente rápido empleado para el entorno de desarrollo y la optimización de los activos (assets) de producción.
+
+## 📂 Estructura Principal del Proyecto
+
+La aplicación utiliza la estructura nativa de componentes Astro para un mejor mantenimiento y escalabilidad del código. Entre los principales componentes visuales tenemos:
+
+- `src/components/Hero.astro`: Pantalla de inicio con contenido multimedia.
+- `src/components/About.astro`: Módulo acerca de la empresa.
+- `src/components/Services.astro`: Catálogo de servicios disponibles.
+- `src/components/Process.astro`: Animaciones interactiva detallando el proceso de la constructora.
+- `src/components/Areas.astro`: Localidades o enfoques estructurales.
+- `src/components/Contact.astro`: Formularios e información de contacto.
+
+## 📦 Desarrollo Local
+
+Para correr este proyecto en tu entorno local, asumiendo que usas Node.js (v22+):
+
+1. Instalar las dependencias
+```bash
+npm install
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+2. Levantar el entorno de desarrollo en \`localhost\`
+```bash
+npm run dev
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+3. Construir para producción
+```bash
+npm run build
+```

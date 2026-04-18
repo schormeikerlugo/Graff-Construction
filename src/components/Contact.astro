@@ -1,7 +1,23 @@
-<section id="contact" class="py-28 lg:py-36 relative overflow-hidden">
-  <!-- Grid background -->
-  <div class="absolute inset-0 opacity-[0.02]" style="background-image: linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px); background-size: 60px 60px;"></div>
+---
+const infoCards = [
+  { icon: 'M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0zM15 11a3 3 0 11-6 0 3 3 0 016 0z', title: 'Location', text: 'Edmonton, Alberta, Canada' },
+  { icon: 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z', title: 'Working Hours', text: 'Mon — Fri: 7:00 AM — 6:00 PM' },
+  { icon: 'M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z', title: 'Email', text: 'info@graffconstruction.ca' },
+];
+
+const cardRotations = ['-0.5deg', '0.8deg', '-0.3deg'];
+---
+
+<div class="geo-divider"></div>
+
+<section id="contact" class="py-20 lg:py-28 relative overflow-hidden">
+  <div class="grid-overlay"></div>
   <div class="absolute bottom-0 left-1/4 w-[500px] h-[500px] bg-accent/5 rounded-full blur-[180px] pointer-events-none"></div>
+
+  <!-- 3D Shape -->
+  <div class="shape-plane hidden md:block" style="top: 10%; right: 8%; opacity: 0.6;"></div>
+
+  <span class="section-number absolute top-8 right-8 lg:right-16 z-10">06 / 08</span>
 
   <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 relative z-10">
     <!-- Header -->
@@ -11,43 +27,35 @@
         Contact
         <span class="inline-block w-6 h-px bg-accent ml-3 align-middle"></span>
       </p>
-      <h2 class="reveal font-serif text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.05] tracking-tight">
-        Let's build<br>
-        <em class="text-accent not-italic">something great.</em>
+      <h2 class="reveal heading-statement text-[clamp(2.5rem,7vw,6rem)]">
+        <span class="thin">Let's build</span><br>
+        <span class="serif-accent">something great.</span>
       </h2>
     </div>
 
     <div class="grid lg:grid-cols-12 gap-8">
-      <!-- Info Cards -->
-      <div class="lg:col-span-4 space-y-4">
-        <div class="reveal glass-card rounded-2xl p-8 group" data-delay="1">
-          <div class="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center mb-5 group-hover:bg-accent/20 transition-colors">
-            <svg class="w-5 h-5 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
-          </div>
-          <p class="text-white font-medium mb-1">Location</p>
-          <p class="text-white/40 text-sm">Edmonton, Alberta, Canada</p>
-        </div>
-
-        <div class="reveal glass-card rounded-2xl p-8 group" data-delay="2">
-          <div class="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center mb-5 group-hover:bg-accent/20 transition-colors">
-            <svg class="w-5 h-5 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-          </div>
-          <p class="text-white font-medium mb-1">Working Hours</p>
-          <p class="text-white/40 text-sm">Mon — Fri: 7:00 AM — 6:00 PM</p>
-        </div>
-
-        <div class="reveal glass-card rounded-2xl p-8 group" data-delay="3">
-          <div class="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center mb-5 group-hover:bg-accent/20 transition-colors">
-            <svg class="w-5 h-5 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
-          </div>
-          <p class="text-white font-medium mb-1">Email</p>
-          <p class="text-white/40 text-sm">info@graffconstruction.ca</p>
+      <!-- Stacked overlapping info cards -->
+      <div class="lg:col-span-4 relative">
+        <div class="space-y-0 lg:space-y-0">
+          {infoCards.map((card, i) => (
+            <div
+              class="reveal glass-card rounded-2xl p-8 group relative"
+              style={`transform: rotate(${cardRotations[i]}); margin-top: ${i > 0 ? '-12px' : '0'}; z-index: ${i + 1};`}
+              data-delay={String(i + 1)}
+            >
+              <div class="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center mb-5 group-hover:bg-accent/20 transition-colors">
+                <svg class="w-5 h-5 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d={card.icon} /></svg>
+              </div>
+              <p class="text-white font-medium mb-1">{card.title}</p>
+              <p class="text-white/40 text-sm">{card.text}</p>
+            </div>
+          ))}
         </div>
       </div>
 
-      <!-- Form -->
-      <div class="lg:col-span-8 reveal from-right" data-delay="1">
-        <form class="glass-card rounded-3xl p-8 lg:p-12 space-y-6">
+      <!-- Form with glow -->
+      <div class="lg:col-span-8 reveal from-right lg:-mt-10 relative z-10" data-delay="1">
+        <form class="glass-card glow-accent rounded-3xl p-8 lg:p-12 space-y-6">
           <div class="grid sm:grid-cols-2 gap-6">
             <div>
               <label for="name" class="block text-white/50 text-xs tracking-[0.15em] uppercase font-mono mb-2">Name</label>
