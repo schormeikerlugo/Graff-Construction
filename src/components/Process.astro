@@ -1,0 +1,68 @@
+---
+const steps = [
+  {
+    num: '01',
+    title: 'Consultation',
+    desc: 'We listen to your vision, assess the space, and discuss possibilities. Free on-site consultations across the Edmonton metro.',
+  },
+  {
+    num: '02',
+    title: 'Design & Plan',
+    desc: 'Our team creates detailed plans, material selections, and a transparent quote. No surprises — you approve everything before we start.',
+  },
+  {
+    num: '03',
+    title: 'Build',
+    desc: 'One dedicated crew handles your entire project with weekly updates, clean job sites, and respect for your home and schedule.',
+  },
+  {
+    num: '04',
+    title: 'Walkthrough',
+    desc: 'Final walkthrough together. We don\'t consider it done until you\'re completely satisfied with every detail.',
+  },
+];
+---
+
+<section id="process" class="py-28 lg:py-36 relative overflow-hidden">
+  <!-- 3D grid background -->
+  <div class="absolute inset-0 opacity-[0.03]" style="background-image: linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px); background-size: 60px 60px;"></div>
+
+  <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 relative z-10">
+    <div class="text-center mb-20">
+      <p class="reveal text-accent text-[11px] tracking-[0.35em] uppercase font-mono mb-6">
+        <span class="inline-block w-6 h-px bg-accent mr-3 align-middle"></span>
+        Process
+        <span class="inline-block w-6 h-px bg-accent ml-3 align-middle"></span>
+      </p>
+      <h2 class="reveal font-serif text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.05] tracking-tight">
+        How we <em class="text-accent not-italic">work.</em>
+      </h2>
+    </div>
+
+    <!-- Process Steps -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+      {steps.map((step, i) => (
+        <div class="reveal perspective-container" data-delay={String(i + 1)}>
+          <div class="tilt-card glass-card rounded-2xl p-8 h-full relative group">
+            <!-- Step number -->
+            <span class="text-[80px] lg:text-[100px] font-serif text-white/[0.03] absolute top-4 right-6 leading-none select-none">
+              {step.num}
+            </span>
+
+            <div class="relative z-10">
+              <div class="flex items-center gap-3 mb-6">
+                <span class="text-accent text-sm font-mono">{step.num}</span>
+                <span class="flex-1 h-px bg-white/10"></span>
+              </div>
+              <h3 class="text-white text-xl font-medium mb-3 group-hover:text-accent transition-colors duration-300">{step.title}</h3>
+              <p class="text-white/40 text-sm leading-relaxed">{step.desc}</p>
+            </div>
+
+            <!-- Bottom accent line -->
+            <div class="absolute bottom-0 left-8 right-8 h-px bg-gradient-to-r from-transparent via-accent/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

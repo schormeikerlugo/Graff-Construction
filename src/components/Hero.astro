@@ -1,0 +1,44 @@
+<section id="hero" class="relative h-screen min-h-[700px] flex items-end overflow-hidden noise">
+  <video autoplay muted loop playsinline preload="auto" class="absolute inset-0 w-full h-full object-cover">
+    <source src="/hero.mp4" type="video/mp4" />
+  </video>
+
+  <div class="absolute inset-0 bg-gradient-to-t from-primary via-primary/40 to-transparent"></div>
+  <div class="absolute inset-0 bg-gradient-to-r from-primary/60 to-transparent"></div>
+
+  <div class="relative z-10 w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 pb-16 lg:pb-20">
+    <div class="mb-8 lg:mb-10">
+      <p class="reveal text-white/40 text-[11px] sm:text-xs tracking-[0.35em] uppercase font-mono flex items-center gap-4">
+        <span class="w-8 h-px bg-accent inline-block"></span>
+        Edmonton &middot; Est. 2008 &middot; 18 Years Building
+      </p>
+    </div>
+
+    <div class="max-w-5xl">
+      <h1 class="font-serif text-[clamp(3rem,8vw,7.5rem)] leading-[0.95] tracking-tight text-white">
+        <span class="block reveal">Built here.</span>
+        <span class="block reveal" data-delay="1">Finished <em class="text-accent not-italic">to last.</em></span>
+        <span class="block reveal" data-delay="2">Lived in beautifully.</span>
+      </h1>
+    </div>
+
+    <div class="mt-12 lg:mt-16 flex flex-col lg:flex-row lg:items-end justify-between gap-10">
+      <p class="reveal max-w-md text-white/50 text-sm leading-relaxed" data-delay="3">
+        Full-service renovations, decks, kitchens, and custom builds
+        across Edmonton and the surrounding region — handled by
+        one team from first sketch to final walkthrough.
+      </p>
+
+      <div class="reveal flex flex-col items-center gap-3" data-delay="4">
+        <span class="text-white/40 text-[10px] tracking-[0.3em] uppercase font-mono">Scroll</span>
+        <div class="w-px h-12 bg-gradient-to-b from-white/40 to-transparent animate-pulse"></div>
+      </div>
+
+      <div class="reveal text-right hidden lg:block" data-delay="4">
+        <p class="text-white/30 text-[11px] font-mono tracking-wider">N 53°32'</p>
+        <p class="text-white/30 text-[11px] font-mono tracking-wider">W 113°30'</p>
+        <p class="text-white/50 text-[11px] font-mono tracking-[0.2em] uppercase mt-1">Alberta, Canada</p>
+      </div>
+    </div>
+  </div>
+</section>

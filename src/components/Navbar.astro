@@ -1,0 +1,82 @@
+---
+const links = [
+  { label: 'Work', href: '#work' },
+  { label: 'Services', href: '#services' },
+  { label: 'Process', href: '#process' },
+  { label: 'Where', href: '#areas' },
+];
+---
+
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+  <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
+    <div class="flex items-center justify-between h-20 lg:h-24">
+      <a href="#" class="flex items-center gap-2 group">
+        <span class="font-serif text-xl sm:text-2xl text-white tracking-tight italic">Graff</span>
+        <span class="w-2 h-2 rounded-full bg-accent inline-block"></span>
+        <span class="text-white/60 text-sm tracking-[0.15em] uppercase font-light">Construction</span>
+      </a>
+
+      <div class="hidden lg:flex items-center gap-10">
+        {links.map((link) => (
+          <a href={link.href}
+            class="text-[13px] font-medium text-white/70 hover:text-white tracking-[0.15em] uppercase transition-colors duration-300 relative after:absolute after:bottom-[-6px] after:left-0 after:w-0 after:h-px after:bg-accent after:transition-all after:duration-300 hover:after:w-full">
+            {link.label}
+          </a>
+        ))}
+      </div>
+
+      <div class="hidden lg:block">
+        <a href="#contact"
+          class="group inline-flex items-center gap-2 text-[13px] font-medium text-white tracking-[0.1em] uppercase border border-white/20 rounded-full px-7 py-3 hover:border-accent hover:text-accent transition-all duration-300">
+          Start a Project
+          <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+        </a>
+      </div>
+
+      <button id="mobile-menu-btn" class="lg:hidden text-white p-2" aria-label="Menu">
+        <div class="space-y-1.5">
+          <span class="block w-6 h-px bg-white"></span>
+          <span class="block w-4 h-px bg-white ml-auto"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="fixed inset-0 bg-primary/98 backdrop-blur-xl z-50 flex-col justify-center items-center" style="display:none;">
+    <button id="mobile-close" class="absolute top-6 right-6 text-white p-2" aria-label="Close">
+      <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M6 18L18 6M6 6l12 12" /></svg>
+    </button>
+    <div class="flex flex-col items-center gap-8">
+      {links.map((link) => (
+        <a href={link.href} class="mobile-nav-link text-white text-4xl font-serif italic tracking-tight hover:text-accent transition-colors">
+          {link.label}
+        </a>
+      ))}
+      <a href="#contact" class="mt-4 border border-accent text-accent rounded-full px-8 py-3 text-sm uppercase tracking-[0.15em] hover:bg-accent hover:text-white transition-all mobile-nav-link">
+        Start a Project
+      </a>
+    </div>
+  </div>
+</nav>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  const closeBtn = document.getElementById('mobile-close');
+
+  btn?.addEventListener('click', () => { if (menu) menu.style.display = 'flex'; });
+  closeBtn?.addEventListener('click', () => { if (menu) menu.style.display = 'none'; });
+  document.querySelectorAll('.mobile-nav-link').forEach((l) => {
+    l.addEventListener('click', () => { if (menu) menu.style.display = 'none'; });
+  });
+
+  window.addEventListener('scroll', () => {
+    if (!navbar) return;
+    if (window.scrollY > 100) {
+      navbar.classList.add('glass');
+    } else {
+      navbar.classList.remove('glass');
+    }
+  });
+</script>

@@ -1,0 +1,106 @@
+---
+const serviceGroups = [
+  {
+    title: 'Residential',
+    items: [
+      { name: 'Renovations', desc: 'Complete home transformations' },
+      { name: 'Kitchens', desc: 'Modern culinary spaces' },
+      { name: 'Bathrooms', desc: 'Spa-like retreats' },
+      { name: 'Basements', desc: 'Functional living areas' },
+      { name: 'Full Home Renos', desc: 'End-to-end makeovers' },
+      { name: 'Flips', desc: 'Renovation for resale' },
+    ],
+  },
+  {
+    title: 'Exterior',
+    items: [
+      { name: 'Decks', desc: 'Custom outdoor living' },
+      { name: 'Fencing', desc: 'Privacy & security' },
+      { name: 'Concrete', desc: 'Driveways, patios & more' },
+      { name: 'Roofing', desc: 'Install, repair & replace' },
+      { name: 'Siding', desc: 'Exterior protection' },
+      { name: 'Garages', desc: 'Builds & conversions' },
+      { name: 'Landscaping', desc: 'Outdoor design & build' },
+    ],
+  },
+  {
+    title: 'Specialty',
+    items: [
+      { name: 'Commercial', desc: 'Business build-outs' },
+      { name: 'Plumbing', desc: 'New builds & repairs' },
+      { name: 'Electrical', desc: 'Code-compliant work' },
+      { name: 'HVAC', desc: 'Climate solutions' },
+    ],
+  },
+];
+---
+
+<section id="services" class="py-28 lg:py-36 relative">
+  <!-- Background glow -->
+  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-accent/5 rounded-full blur-[150px] pointer-events-none"></div>
+
+  <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 relative z-10">
+    <!-- Header -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-20">
+      <div>
+        <p class="reveal text-accent text-[11px] tracking-[0.35em] uppercase font-mono mb-6 flex items-center gap-3">
+          <span class="w-6 h-px bg-accent"></span> Services
+        </p>
+        <h2 class="reveal font-serif text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.05] tracking-tight">
+          Everything your<br>project <em class="text-accent not-italic">needs.</em>
+        </h2>
+      </div>
+      <p class="reveal text-white/40 text-sm max-w-sm leading-relaxed" data-delay="1">
+        17 specialized services under one roof. No subcontractor maze — just one team that handles it all.
+      </p>
+    </div>
+
+    <!-- Large featured image -->
+    <div class="reveal scale-up img-reveal rounded-3xl h-[300px] lg:h-[450px] mb-16 relative overflow-hidden glow-accent">
+      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1400&q=80" alt="Modern kitchen renovation" class="w-full h-full object-cover rounded-3xl" loading="lazy" />
+      <div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent rounded-3xl"></div>
+      <div class="absolute bottom-8 left-8 lg:bottom-12 lg:left-12">
+        <p class="text-white/60 text-xs tracking-[0.2em] uppercase font-mono mb-2">Featured</p>
+        <p class="text-white text-2xl lg:text-3xl font-serif">Kitchen & Living Spaces</p>
+      </div>
+    </div>
+
+    <!-- Service Groups -->
+    <div class="space-y-16">
+      {serviceGroups.map((group, gi) => (
+        <div>
+          <div class="flex items-center gap-4 mb-8">
+            <h3 class="reveal text-white/30 text-[11px] tracking-[0.3em] uppercase font-mono">{group.title}</h3>
+            <div class="reveal flex-1 h-px bg-white/5"></div>
+            <span class="reveal text-white/20 text-[11px] font-mono">{String(gi + 1).padStart(2, '0')}</span>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+            {group.items.map((item, i) => (
+              <div class="reveal glass-card rounded-xl p-6 group cursor-default" data-delay={String(Math.min(i + 1, 8))}>
+                <div class="flex items-start justify-between mb-8">
+                  <span class="text-white/10 text-[11px] font-mono">{String(i + 1).padStart(2, '0')}</span>
+                  <div class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center group-hover:border-accent group-hover:bg-accent/10 transition-all duration-500">
+                    <svg class="w-3.5 h-3.5 text-white/30 group-hover:text-accent transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+                  </div>
+                </div>
+                <h4 class="text-white text-lg font-medium mb-1 group-hover:text-accent transition-colors duration-300">{item.name}</h4>
+                <p class="text-white/30 text-sm">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Second featured image -->
+    <div class="grid lg:grid-cols-2 gap-6 mt-16">
+      <div class="reveal scale-up img-reveal rounded-2xl h-[300px] lg:h-[380px] overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c0?w=800&q=80" alt="Deck construction" class="w-full h-full object-cover rounded-2xl" loading="lazy" />
+      </div>
+      <div class="reveal scale-up img-reveal rounded-2xl h-[300px] lg:h-[380px] overflow-hidden" data-delay="2">
+        <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800&q=80" alt="Bathroom renovation" class="w-full h-full object-cover rounded-2xl" loading="lazy" />
+      </div>
+    </div>
+  </div>
+</section>

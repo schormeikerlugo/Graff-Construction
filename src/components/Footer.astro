@@ -1,0 +1,58 @@
+---
+const currentYear = new Date().getFullYear();
+const links = [
+  { label: 'Work', href: '#work' },
+  { label: 'Services', href: '#services' },
+  { label: 'Process', href: '#process' },
+  { label: 'Where', href: '#areas' },
+  { label: 'Contact', href: '#contact' },
+];
+---
+
+<footer class="border-t border-white/5">
+  <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 py-16 lg:py-20">
+    <div class="grid lg:grid-cols-12 gap-12 mb-16">
+      <!-- Brand -->
+      <div class="lg:col-span-4">
+        <a href="#" class="flex items-center gap-2 mb-6">
+          <span class="font-serif text-2xl text-white tracking-tight italic">Graff</span>
+          <span class="w-2 h-2 rounded-full bg-accent inline-block"></span>
+          <span class="text-white/40 text-sm tracking-[0.15em] uppercase font-light">Construction</span>
+        </a>
+        <p class="text-white/30 text-sm leading-relaxed max-w-sm">
+          Building your vision with 18+ years of quality craftsmanship across Edmonton and surrounding areas.
+        </p>
+      </div>
+
+      <!-- Links -->
+      <div class="lg:col-span-3 lg:col-start-6">
+        <p class="text-white/20 text-[11px] tracking-[0.2em] uppercase font-mono mb-5">Navigation</p>
+        <ul class="space-y-3">
+          {links.map((link) => (
+            <li>
+              <a href={link.href} class="text-white/40 text-sm hover:text-accent transition-colors duration-300">{link.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Services -->
+      <div class="lg:col-span-3">
+        <p class="text-white/20 text-[11px] tracking-[0.2em] uppercase font-mono mb-5">Top Services</p>
+        <ul class="space-y-3">
+          <li><span class="text-white/40 text-sm">Kitchen Renovations</span></li>
+          <li><span class="text-white/40 text-sm">Bathroom Renovations</span></li>
+          <li><span class="text-white/40 text-sm">Basement Development</span></li>
+          <li><span class="text-white/40 text-sm">Decks & Fencing</span></li>
+          <li><span class="text-white/40 text-sm">Roofing & Siding</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom -->
+    <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+      <p class="text-white/20 text-xs font-mono">&copy; {currentYear} Graff Construction Limited</p>
+      <p class="text-white/20 text-xs font-mono tracking-wider">Edmonton, Alberta, Canada</p>
+    </div>
+  </div>
+</footer>

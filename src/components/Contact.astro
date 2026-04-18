@@ -1,0 +1,97 @@
+<section id="contact" class="py-28 lg:py-36 relative overflow-hidden">
+  <!-- Grid background -->
+  <div class="absolute inset-0 opacity-[0.02]" style="background-image: linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px); background-size: 60px 60px;"></div>
+  <div class="absolute bottom-0 left-1/4 w-[500px] h-[500px] bg-accent/5 rounded-full blur-[180px] pointer-events-none"></div>
+
+  <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 relative z-10">
+    <!-- Header -->
+    <div class="text-center mb-20">
+      <p class="reveal text-accent text-[11px] tracking-[0.35em] uppercase font-mono mb-6">
+        <span class="inline-block w-6 h-px bg-accent mr-3 align-middle"></span>
+        Contact
+        <span class="inline-block w-6 h-px bg-accent ml-3 align-middle"></span>
+      </p>
+      <h2 class="reveal font-serif text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.05] tracking-tight">
+        Let's build<br>
+        <em class="text-accent not-italic">something great.</em>
+      </h2>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-8">
+      <!-- Info Cards -->
+      <div class="lg:col-span-4 space-y-4">
+        <div class="reveal glass-card rounded-2xl p-8 group" data-delay="1">
+          <div class="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center mb-5 group-hover:bg-accent/20 transition-colors">
+            <svg class="w-5 h-5 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+          </div>
+          <p class="text-white font-medium mb-1">Location</p>
+          <p class="text-white/40 text-sm">Edmonton, Alberta, Canada</p>
+        </div>
+
+        <div class="reveal glass-card rounded-2xl p-8 group" data-delay="2">
+          <div class="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center mb-5 group-hover:bg-accent/20 transition-colors">
+            <svg class="w-5 h-5 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+          </div>
+          <p class="text-white font-medium mb-1">Working Hours</p>
+          <p class="text-white/40 text-sm">Mon — Fri: 7:00 AM — 6:00 PM</p>
+        </div>
+
+        <div class="reveal glass-card rounded-2xl p-8 group" data-delay="3">
+          <div class="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center mb-5 group-hover:bg-accent/20 transition-colors">
+            <svg class="w-5 h-5 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+          </div>
+          <p class="text-white font-medium mb-1">Email</p>
+          <p class="text-white/40 text-sm">info@graffconstruction.ca</p>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="lg:col-span-8 reveal from-right" data-delay="1">
+        <form class="glass-card rounded-3xl p-8 lg:p-12 space-y-6">
+          <div class="grid sm:grid-cols-2 gap-6">
+            <div>
+              <label for="name" class="block text-white/50 text-xs tracking-[0.15em] uppercase font-mono mb-2">Name</label>
+              <input type="text" id="name" name="name" required placeholder="Your name"
+                class="w-full bg-white/[0.03] border border-white/10 rounded-xl px-5 py-4 text-white text-sm placeholder:text-white/20 focus:border-accent/50 focus:ring-1 focus:ring-accent/20 outline-none transition-all" />
+            </div>
+            <div>
+              <label for="email" class="block text-white/50 text-xs tracking-[0.15em] uppercase font-mono mb-2">Email</label>
+              <input type="email" id="email" name="email" required placeholder="your@email.com"
+                class="w-full bg-white/[0.03] border border-white/10 rounded-xl px-5 py-4 text-white text-sm placeholder:text-white/20 focus:border-accent/50 focus:ring-1 focus:ring-accent/20 outline-none transition-all" />
+            </div>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-6">
+            <div>
+              <label for="phone" class="block text-white/50 text-xs tracking-[0.15em] uppercase font-mono mb-2">Phone</label>
+              <input type="tel" id="phone" name="phone" placeholder="(780) 000-0000"
+                class="w-full bg-white/[0.03] border border-white/10 rounded-xl px-5 py-4 text-white text-sm placeholder:text-white/20 focus:border-accent/50 focus:ring-1 focus:ring-accent/20 outline-none transition-all" />
+            </div>
+            <div>
+              <label for="service" class="block text-white/50 text-xs tracking-[0.15em] uppercase font-mono mb-2">Service</label>
+              <select id="service" name="service"
+                class="w-full bg-white/[0.03] border border-white/10 rounded-xl px-5 py-4 text-white/40 text-sm focus:border-accent/50 focus:ring-1 focus:ring-accent/20 outline-none transition-all appearance-none">
+                <option value="">Select a service</option>
+                <option>Renovations</option><option>Kitchen</option><option>Bathroom</option>
+                <option>Basement</option><option>Deck</option><option>Fencing</option>
+                <option>Concrete</option><option>Roofing</option><option>Full Home</option>
+                <option>Flip</option><option>Garage</option><option>Siding</option>
+                <option>Commercial</option><option>Plumbing</option><option>Electrical</option>
+                <option>HVAC</option><option>Landscaping</option><option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="message" class="block text-white/50 text-xs tracking-[0.15em] uppercase font-mono mb-2">Project Details</label>
+            <textarea id="message" name="message" rows="5" required placeholder="Tell us about your project..."
+              class="w-full bg-white/[0.03] border border-white/10 rounded-xl px-5 py-4 text-white text-sm placeholder:text-white/20 focus:border-accent/50 focus:ring-1 focus:ring-accent/20 outline-none transition-all resize-none"></textarea>
+          </div>
+          <button type="submit"
+            class="w-full sm:w-auto bg-accent hover:bg-accent-hover text-white px-10 py-4 rounded-xl font-medium tracking-[0.05em] transition-all hover:shadow-lg hover:shadow-accent/20 hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-3 justify-center">
+            Send Message
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

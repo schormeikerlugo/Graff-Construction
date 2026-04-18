@@ -1,0 +1,98 @@
+---
+const stats = [
+  { number: '18+', label: 'Years of Experience' },
+  { number: '500+', label: 'Projects Delivered' },
+  { number: '6', label: 'Cities Served' },
+  { number: '100%', label: 'Client Focused' },
+];
+---
+
+<!-- Marquee divider -->
+<div class="py-6 border-y border-white/5 overflow-hidden">
+  <div class="marquee-track flex whitespace-nowrap">
+    {[...Array(2)].map(() => (
+      <span class="flex items-center gap-8 mr-8 text-white/15 text-sm tracking-[0.3em] uppercase">
+        <span>Renovations</span><span class="text-accent">&#9670;</span>
+        <span>Kitchens</span><span class="text-accent">&#9670;</span>
+        <span>Bathrooms</span><span class="text-accent">&#9670;</span>
+        <span>Basements</span><span class="text-accent">&#9670;</span>
+        <span>Decks</span><span class="text-accent">&#9670;</span>
+        <span>Roofing</span><span class="text-accent">&#9670;</span>
+        <span>Concrete</span><span class="text-accent">&#9670;</span>
+        <span>Commercial</span><span class="text-accent">&#9670;</span>
+        <span>Landscaping</span><span class="text-accent">&#9670;</span>
+      </span>
+    ))}
+  </div>
+</div>
+
+<!-- About Section -->
+<section id="work" class="py-28 lg:py-36 relative">
+  <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
+    <!-- Section Header -->
+    <div class="grid lg:grid-cols-2 gap-16 lg:gap-24 mb-20 lg:mb-28">
+      <div>
+        <p class="reveal text-accent text-[11px] tracking-[0.35em] uppercase font-mono mb-6 flex items-center gap-3">
+          <span class="w-6 h-px bg-accent"></span> About Us
+        </p>
+        <h2 class="reveal font-serif text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.05] tracking-tight">
+          Crafting spaces<br>
+          that <em class="text-accent not-italic">inspire.</em>
+        </h2>
+      </div>
+      <div class="flex items-end">
+        <p class="reveal text-white/50 text-base leading-relaxed max-w-lg" data-delay="1">
+          With over 18 years of hands-on experience, Graff Construction has earned a
+          reputation for quality craftsmanship and transparent communication. We handle
+          everything from concept to completion — residential and commercial — across
+          the Edmonton metro area.
+        </p>
+      </div>
+    </div>
+
+    <!-- Featured Image + Glass Cards -->
+    <div class="grid lg:grid-cols-12 gap-6">
+      <!-- Large image -->
+      <div class="lg:col-span-7 reveal scale-up img-reveal rounded-2xl h-[400px] lg:h-[520px]">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80" alt="Modern home interior" class="w-full h-full object-cover rounded-2xl" loading="lazy" />
+      </div>
+
+      <!-- Glass stat cards -->
+      <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+        {stats.map((stat, i) => (
+          <div class={`reveal glass-card rounded-2xl p-6 lg:p-8 flex flex-col justify-end min-h-[200px] perspective-container`} data-delay={String(i + 1)}>
+            <div class="tilt-card">
+              <p class="text-4xl lg:text-5xl font-serif text-white font-light mb-2">{stat.number}</p>
+              <p class="text-white/40 text-xs tracking-[0.15em] uppercase">{stat.label}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Value Props Row -->
+    <div class="grid md:grid-cols-3 gap-6 mt-6">
+      <div class="reveal glass-card rounded-2xl p-8 group" data-delay="1">
+        <div class="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-5 group-hover:bg-accent/20 transition-colors">
+          <svg class="w-6 h-6 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+        </div>
+        <h3 class="text-white font-medium text-lg mb-2">Licensed & Insured</h3>
+        <p class="text-white/40 text-sm leading-relaxed">Fully licensed, bonded, and insured — your project is protected from start to finish.</p>
+      </div>
+      <div class="reveal glass-card rounded-2xl p-8 group" data-delay="2">
+        <div class="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-5 group-hover:bg-accent/20 transition-colors">
+          <svg class="w-6 h-6 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+        </div>
+        <h3 class="text-white font-medium text-lg mb-2">On Time Delivery</h3>
+        <p class="text-white/40 text-sm leading-relaxed">We respect your timeline and deliver every phase within the agreed scope and schedule.</p>
+      </div>
+      <div class="reveal glass-card rounded-2xl p-8 group" data-delay="3">
+        <div class="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-5 group-hover:bg-accent/20 transition-colors">
+          <svg class="w-6 h-6 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+        </div>
+        <h3 class="text-white font-medium text-lg mb-2">One Dedicated Team</h3>
+        <p class="text-white/40 text-sm leading-relaxed">From first sketch to final walkthrough — one team handles everything, no subcontractor runaround.</p>
+      </div>
+    </div>
+  </div>
+</section>
