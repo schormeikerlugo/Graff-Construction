@@ -7,7 +7,7 @@ const links = [
 ];
 ---
 
-<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" style="transform: translateY(0);">
   <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
     <div class="flex items-center justify-between h-20 lg:h-24">
       <a href="#" class="flex items-center gap-2 group">
@@ -59,11 +59,21 @@ const links = [
   </div>
 </nav>
 
+<!-- Scroll to top button -->
+<button
+  id="scroll-top-btn"
+  class="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-accent/90 hover:bg-accent text-white flex items-center justify-center shadow-lg shadow-accent/20 transition-all duration-300 opacity-0 translate-y-4 pointer-events-none"
+  aria-label="Scroll to top"
+>
+  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7" /></svg>
+</button>
+
 <script>
   const navbar = document.getElementById('navbar');
   const btn = document.getElementById('mobile-menu-btn');
   const menu = document.getElementById('mobile-menu');
   const closeBtn = document.getElementById('mobile-close');
+  const scrollTopBtn = document.getElementById('scroll-top-btn');
 
   btn?.addEventListener('click', () => { if (menu) menu.style.display = 'flex'; });
   closeBtn?.addEventListener('click', () => { if (menu) menu.style.display = 'none'; });
@@ -71,12 +81,52 @@ const links = [
     l.addEventListener('click', () => { if (menu) menu.style.display = 'none'; });
   });
 
+  // Navbar: blur bg after scroll, hide on scroll down, show on scroll up
+  let lastScrollY = 0;
+  let navHidden = false;
+
   window.addEventListener('scroll', () => {
     if (!navbar) return;
-    if (window.scrollY > 100) {
-      navbar.classList.add('glass');
+    const currentY = window.scrollY;
+
+    // Add/remove blur background
+    if (currentY > 80) {
+      navbar.classList.add('nav-scrolled');
     } else {
-      navbar.classList.remove('glass');
+      navbar.classList.remove('nav-scrolled');
     }
+
+    // Hide/show on scroll direction
+    if (currentY > 200) {
+      if (currentY > lastScrollY && !navHidden) {
+        // Scrolling down — hide
+        navbar.style.transform = 'translateY(-100%)';
+        navHidden = true;
+      } else if (currentY < lastScrollY && navHidden) {
+        // Scrolling up — show
+        navbar.style.transform = 'translateY(0)';
+        navHidden = false;
+      }
+    } else {
+      navbar.style.transform = 'translateY(0)';
+      navHidden = false;
+    }
+
+    // Scroll to top button
+    if (scrollTopBtn) {
+      if (currentY > 600) {
+        scrollTopBtn.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+        scrollTopBtn.classList.add('opacity-100', 'translate-y-0');
+      } else {
+        scrollTopBtn.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+        scrollTopBtn.classList.remove('opacity-100', 'translate-y-0');
+      }
+    }
+
+    lastScrollY = currentY;
+  }, { passive: true });
+
+  scrollTopBtn?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 </script>
